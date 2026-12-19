@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ делает команды продуктивнее и слабее · Владимир Семенюк</title>
+<meta name="description" content="Anthropic опубликовал исследование «How AI assistance impacts the formation of coding skills». В рамках эксперимента группа с ИИ-помощником завершила задачи…">
+<meta property="article:published_time" content="2026-03-19">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="ИИ делает команды продуктивнее и слабее">
+<meta property="og:description" content="Anthropic опубликовал исследование «How AI assistance impacts the formation of coding skills». В рамках эксперимента группа с ИИ-помощником завершила задачи…">
+<meta property="og:image" content="https://semenyuk.pro/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://semenyuk.pro/notes/ii-delaet-komandy-produktivnee-i-slabee/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://semenyuk.pro/notes/ii-delaet-komandy-produktivnee-i-slabee/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#F3F4F1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "@id": "https://semenyuk.pro/notes/ii-delaet-komandy-produktivnee-i-slabee/#post",
+ "url": "https://semenyuk.pro/notes/ii-delaet-komandy-produktivnee-i-slabee/",
+ "headline": "ИИ делает команды продуктивнее и слабее",
+ "description": "Anthropic опубликовал исследование «How AI assistance impacts the formation of coding skills». В рамках эксперимента группа с ИИ-помощником завершила задачи…",
+ "datePublished": "2026-03-19",
+ "inLanguage": "ru",
+ "author": {"@id": "https://semenyuk.pro/#person"},
+ "isPartOf": {"@id": "https://semenyuk.pro/notes/#blog"},
+ "sameAs": "https://www.linkedin.com/feed/update/urn:li:activity:7440332967907864576/"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --board:#F3F4F1; --paper:#FAFAF8;
+  --ink:#16181A; --ink-2:#3A3E42; --muted:#5E6469;
+  --line:#D8DBD8; --line-2:#BFC4C6; --red:#D2302C;
+  --font:Onest, system-ui, sans-serif;
+  --wrap:1232px; --side:clamp(20px,4vw,56px); --gutter:24px;
+  --nav:68px; --read:40em;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--line-2) var(--board)}
+body{margin:0;background:var(--board);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+::selection{background:var(--ink);color:var(--board)}
+h1,h2,h3{font-weight:600;letter-spacing:-0.03em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+.wrap{width:min(var(--wrap),calc(100% - 2 * var(--side)));margin-inline:auto}
+.skip{position:absolute;left:0;top:-60px;z-index:30;background:var(--ink);color:var(--board);padding:10px 16px;border-radius:6px;text-decoration:none}
+.skip:focus{top:12px}
+
+.link{text-decoration:none;font-weight:600;background:linear-gradient(currentColor,currentColor) left 100%/0 1.5px no-repeat,linear-gradient(var(--line-2),var(--line-2)) left 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .2s var(--ease)}
+.link:hover{background-size:100% 1.5px,100% 1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--board);font:600 16px/1 var(--font);letter-spacing:-0.01em;text-decoration:none;white-space:nowrap;transition:transform .15s var(--ease),background-color .15s var(--ease)}
+.btn:hover{background:#000}
+.btn--sm{min-height:44px;padding:0 18px;font-size:15px;border-width:1px}
+.btn svg{flex-shrink:0;transition:transform .15s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-1px)}
+  .btn:hover svg{transform:translateX(3px)}
+}
+.btn:active{transform:translateY(1px) scale(.985);transition-duration:.09s}
+
+/* шапка */
+.nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(243,244,241,.94);-webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid transparent;transition:transform .25s var(--ease),border-color .25s var(--ease)}
+.nav.is-scrolled{border-bottom-color:var(--line)}
+.nav.is-hidden{transform:translateY(-100%)}
+.nav:focus-within{transform:none}
+@media (min-width:961px){.nav.is-hidden{transform:none}}
+.nav .btn{gap:0}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--nav)}
+.who{display:flex;align-items:center;text-decoration:none;min-height:44px}
+.who b{font-weight:600;font-size:18px;letter-spacing:-0.02em}
+
+/* заголовок страницы */
+.page-head{padding:calc(var(--nav) + clamp(40px,8vh,88px)) 0 clamp(32px,5vh,48px)}
+.page-head h1{font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-0.04em}
+.page-head p{margin-top:16px;font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--ink-2);max-width:34em}
+
+/* список заметок */
+.notes{border-top:1.5px solid var(--ink)}
+.note-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 40px;align-items:start;padding:clamp(24px,3.5vh,36px) 0;border-bottom:1px solid var(--line);position:relative}
+.note-row__date{color:var(--muted);font-size:15px;padding-top:4px}
+.note-row__body{display:flex;flex-direction:column;gap:8px;max-width:44em}
+.note-row__title{font-size:clamp(21px,2vw,28px);line-height:1.2;letter-spacing:-0.025em}
+.note-row__title a{text-decoration:none}
+.note-row__title a::after{content:"";position:absolute;inset:0}
+.note-row__about{color:var(--ink-2)}
+@media (hover:hover) and (pointer:fine){.note-row:hover .note-row__title a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}}
+
+/* темы и «С чего начать» */
+.jump{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px;font-size:16px}
+.jump span{color:var(--muted);font-weight:400}
+.cap{font-size:14px;font-weight:500;color:var(--muted)}
+.start{margin-top:clamp(8px,2vh,16px)}
+.start .cap{margin-bottom:10px}
+.start-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:clamp(20px,3vh,28px) 0;border-bottom:1px solid var(--line);position:relative}
+.start-row__n{color:var(--red);font-size:15px;font-weight:600;padding-top:6px;font-variant-numeric:tabular-nums}
+.start-row h2{font-size:clamp(22px,2.3vw,32px);line-height:1.15;letter-spacing:-0.03em;max-width:28em}
+.start-row h2 a{text-decoration:none}
+.start-row h2 a::after{content:"";position:absolute;inset:0}
+.start-row p{grid-column:2;color:var(--ink-2);max-width:44em}
+@media (hover:hover) and (pointer:fine){.start-row:hover h2 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}}
+.theme{margin-top:clamp(56px,9vh,96px);padding-top:clamp(24px,3.5vh,36px);border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:24px;scroll-margin-top:calc(var(--nav) + 16px)}
+.theme__head{grid-column:1 / span 5;display:flex;flex-direction:column;align-items:flex-start}
+.theme__list{grid-column:6 / span 7}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line:first-child{border-top:1px solid var(--line)}
+.line a{font-weight:500;text-decoration:none}
+.line a:hover{text-decoration:underline;text-underline-offset:3px}
+.line time{color:var(--muted);font-size:15px;white-space:nowrap}
+.theme__all{margin-top:18px}
+.tag{display:inline-block;margin-left:8px;padding:1px 9px;border:1px solid var(--line-2);border-radius:999px;font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap;vertical-align:2px;letter-spacing:0}
+.others{margin-top:clamp(40px,6vh,64px);display:flex;flex-wrap:wrap;gap:8px 28px}
+
+/* заметка */
+.note{padding-top:calc(var(--nav) + clamp(32px,6vh,72px))}
+.crumbs{font-size:15px;color:var(--muted)}
+.note__head{margin-top:20px;padding-bottom:clamp(24px,4vh,40px);border-bottom:1.5px solid var(--ink);max-width:56rem}
+.note__head h1{font-size:clamp(34px,4.4vw,58px);line-height:1.05;letter-spacing:-0.04em}
+.note__date{margin-top:16px;color:var(--muted);font-size:15px}
+.note__date .tag{margin-left:12px;vertical-align:0}
+.series{max-width:var(--read);margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.series__cap{grid-column:1 / -1;color:var(--muted);font-size:14px}
+.series a{text-decoration:none;font-weight:500}
+.series a:hover{text-decoration:underline;text-underline-offset:3px}
+.series__next{text-align:right}
+.note__text{max-width:var(--read);padding-top:clamp(28px,4vh,40px);font-size:clamp(17px,1.25vw,19px);line-height:1.65;color:var(--ink-2)}
+.note__text > * + *{margin-top:1.1em}
+.note__text ul,.note__text ol{padding-left:1.3em}
+.note__text ul{list-style:disc}
+.note__text ol{list-style:decimal}
+.note__text li + li{margin-top:.35em}
+.note__text li::marker{color:var(--muted)}
+.note__text strong{color:var(--ink);font-weight:600}
+.note__source{max-width:var(--read);margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+
+/* ещё заметки и призыв */
+.more{margin-top:clamp(56px,9vh,96px);padding-top:clamp(28px,4vh,40px);border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:32px}
+.more__cta{grid-column:1 / span 5;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.more__cta p{font-size:19px;line-height:1.5;color:var(--ink-2)}
+.more__list{grid-column:7 / span 6}
+.more__list ul{margin-top:8px}
+.more__list li{padding:12px 0;border-bottom:1px solid var(--line)}
+.more__list li:first-child{border-top:1px solid var(--line)}
+
+/* подвал */
+.site-foot{margin-top:clamp(64px,10vh,112px);border-top:1px solid var(--line)}
+.site-foot__in{display:grid;gap:28px;padding:32px 0 28px}
+.site-foot__groups{display:flex;flex-wrap:wrap;gap:24px 72px}
+.site-foot__group{min-width:0;max-width:100%}
+.site-foot__links a,.site-foot__here{overflow-wrap:anywhere}
+.site-foot__links{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.site-foot__links a{font-size:15px}
+.site-foot__here{font-size:15px;font-weight:600;color:var(--muted)}
+.site-foot p{margin:0;color:var(--muted);font-size:14px}
+.site-foot p.site-foot__title{margin-bottom:10px;font-size:13px;font-weight:600}
+@media (max-width:560px){.site-foot__groups{flex-direction:column}}
+
+@media (max-width:960px){
+  .theme__head,.theme__list{grid-column:1 / -1}
+  .note-row{grid-template-columns:150px minmax(0,1fr);column-gap:28px}
+  .more__cta,.more__list{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  .note-row{grid-template-columns:1fr;gap:6px}
+  .start-row{grid-template-columns:36px minmax(0,1fr);gap:4px 10px}
+  .line{flex-direction:column;gap:4px}
+  .series{grid-template-columns:1fr}
+  .series__next{text-align:left}
+}
+@media (max-width:480px){
+  :root{--nav:60px}
+  .who b{font-size:16px;white-space:nowrap}
+  .nav .btn{padding:0 16px}
+  .btn-tail{display:none}
+  .more__cta .btn{width:100%}
+}
+@media (max-width:360px){
+  :root{--side:16px}
+  .who b{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+<!-- Яндекс.Метрика: счётчик 114369053. Клики по ссылкам с data-goal уходят в цель с параметром place. -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=114369053","ym");
+ym(114369053,"init",{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-goal]");if(a)ym(114369053,"reachGoal",a.dataset.goal,{place:a.dataset.place});});
+</script>
+</head>
+<body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114369053" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="skip" href="#main">К содержанию</a>
+    <a class="who" href="../../"><b>Владимир Семенюк</b></a>
+    <a class="btn btn--sm" data-goal="tg_write" data-place="note-nav" href="https://t.me/vladimirsemenyuk">Написать<span class="btn-tail"> в Telegram</span></a>
+  </div>
+</header>
+<main id="main" class="wrap note">
+  <p class="crumbs"><a class="link" href="../">Заметки</a>&ensp;/&ensp;<a class="link" href="../organizatsiya/">AI и организация</a></p>
+  <article>
+    <header class="note__head">
+      <h1>ИИ делает команды продуктивнее и слабее</h1>
+      <p class="note__date"><time datetime="2026-03-19">19 марта 2026</time></p>
+    </header>
+    <div class="note__text">
+<p>Anthropic опубликовал исследование «How AI assistance impacts the formation of coding skills». В рамках эксперимента группа с ИИ-помощником завершила задачи на 2 минуты быстрее в среднем, но разница статистически незначима из-за времени на промпты и итерации. Но на знакомых задачах ускорение доходило до 80%.</p>
+<p>Amazon запретил middle и junior инженерам деплоить ИИ-сгенерированный код без одобрения старшего разработчика.</p>
+<p>Мои клиенты из двух разных компаний пришли к схожим выводам в рамках личной практики.</p>
+<p>Что реально работает:</p>
+<ul>
+<li>ИИ ускоряет онбординг в кодовую базу, если инженер умеет задавать правильные вопросы,</li>
+<li>пишет «рыбы» для CRUD’ов и некритичных интерфейсов, чем экономит много времени,</li>
+<li>помогает опытному инженеру находить нетривиальные баги и корнер-кейсы.</li>
+</ul>
+<p>Что работает хуже, чем ожидалось:</p>
+<ul>
+<li>развитие навыков на нетипичных задачах замедляется из-за делегирования процесса мышления,</li>
+<li>возрастают требования и затраты на проверку решений.</li>
+</ul>
+<p>Кажется, передовые команды начали сталкиваться с первыми границами применения ИИ в разработке и начали говорить о них.</p>
+<p>Осознанное, достаточное, но не чрезмерное применение — это уже не тренд, а инженерная реальность.<br>
+На мой взгляд, это выйдет за пределы процессного управления. Это будет уже вопросом новой инженерной культуры.</p>
+<p>Расскажите, на каком этапе внедрения ИИ в разработку вы находитесь?</p>
+    </div>
+    <p class="note__source">Впервые опубликовано в <a class="link" data-goal="li_profile" data-place="note-source" href="https://www.linkedin.com/feed/update/urn:li:activity:7440332967907864576/">LinkedIn</a> — там же обсуждение.</p>
+  </article>
+
+  <section class="more" aria-labelledby="more-h">
+    <div class="more__cta">
+      <h2 class="h2" id="more-h">Обсудить вашу компанию</h2>
+      <p>Первый шаг — разговор на 30 минут, бесплатно. Напишите, чем занимается компания и сколько в ней людей.</p>
+      <a class="btn" data-goal="tg_write" data-place="note-final" href="https://t.me/vladimirsemenyuk">Написать в Telegram <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="more__list">
+      <p class="cap">Ещё в теме «AI и организация»</p>
+      <ul>
+        <li><a class="link" href="../fable-5-i-inzhenernaya-gigiena-ai-kontura/">Fable 5 проработала три дня. Потом Anthropic отключила её по директиве правительства США</a></li>
+        <li><a class="link" href="../pochemu-ii-uskorit-haos-i-upravlencheskiy-dolg-v-vashey-organizatsii/">Почему ИИ ускорит хаос и управленческий долг в вашей организации</a></li>
+        <li><a class="link" href="../knowledge-layer-glavnyy-aktiv/">Люди — больше не главная ценность организации</a></li>
+        <li><a class="link" href="../organizatsiya/">Все заметки темы · 9</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <nav class="site-foot__groups" aria-label="Подвал">
+      <div class="site-foot__group">
+        <p class="site-foot__title">Сайт</p>
+        <ul class="site-foot__links">
+          <li><a class="link" href="../../">Советник CEO</a></li>
+          <li><a class="link" href="../../mentoring/">Менторинг руководителей</a></li>
+          <li><a class="link" href="../../forum/">Форум «Равные»</a></li>
+          <li><a class="link" href="../../notes/">Заметки</a></li>
+          <li><a class="link" href="../../talks/">Выступления</a></li>
+        </ul>
+      </div>
+      <div class="site-foot__group">
+        <p class="site-foot__title">Написать</p>
+        <ul class="site-foot__links">
+          <li><a class="link" data-goal="tg_write" data-place="note-footer" href="https://t.me/vladimirsemenyuk">Telegram</a></li>
+          <li><a class="link" data-goal="email_write" data-place="note-footer" href="mailto:vladimir@semenyuk.pro">vladimir@semenyuk.pro</a></li>
+        </ul>
+      </div>
+      <div class="site-foot__group">
+        <p class="site-foot__title">Читать</p>
+        <ul class="site-foot__links">
+          <li><a class="link" data-goal="tg_channel" data-place="note-footer" href="https://t.me/management_and_happiness">Канал «Управление и Счастье»</a></li>
+          <li><a class="link" data-goal="ig_profile" data-place="note-footer" href="https://www.instagram.com/vladimir.semenyuk/">Instagram</a></li>
+          <li><a class="link" data-goal="li_profile" data-place="note-footer" href="https://www.linkedin.com/in/vladimir-semenyuk/">LinkedIn</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p>© 2026 Владимир Семенюк</p>
+  </div>
+</footer>
+<script>
+// Шапка как на странице выступлений: линейка появляется после прокрутки, на мобильном шапка прячется при прокрутке вниз
+(function(){
+  var bar=document.querySelector('.nav'), last=window.scrollY;
+  function upd(){
+    var y=window.scrollY;
+    bar.classList.toggle('is-scrolled',y>8);
+    if(Math.abs(y-last)<6) return;
+    bar.classList.toggle('is-hidden',y>last&&y>120);
+    last=y;
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  upd();
+})();
+</script>
+<style>
+.mo [data-mo]{opacity:0;transform:translateY(16px)}
+.mo [data-mo].mo-in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.16,1,.3,1) var(--mo-d,0s),transform .7s cubic-bezier(.16,1,.3,1) var(--mo-d,0s)}
+</style>
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  var main=document.querySelector('main'); if(!main) return;
+  var blocks=[].slice.call(main.children);
+  var close=document.querySelector('body > footer.close'); if(close) blocks.push(close);
+  var units=[];
+  function textless(el){for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.nodeValue.trim())return false}return true}
+  function items(el){var k=[].slice.call(el.children);if(k.length<2)return false;var t=k[0].tagName,c=k[0].className.split(' ')[0];return k.every(function(x){return x.tagName===t&&x.className.split(' ')[0]===c})}
+  function walk(el,depth){
+    [].slice.call(el.children).forEach(function(c){
+      if(/^(SCRIPT|STYLE|TEMPLATE)$/.test(c.tagName)||c.classList.contains('site-foot')) return;
+      if(depth<3&&textless(c)&&/^(DIV|OL|UL|SECTION|HEADER)$/.test(c.tagName)&&c.children.length>1){
+        if(items(c)) [].slice.call(c.children).forEach(function(x){units.push(x)});
+        else walk(c,depth+1);
+      } else units.push(c);
+    });
+  }
+  blocks.forEach(function(b){
+    if(b.classList.contains('hero')||b.tagName==='SCRIPT') return;
+    var w=b.querySelector(':scope > .wrap')||b;
+    if(b.tagName==='DIV'||b.tagName==='HEADER'){ if(items(b)) [].slice.call(b.children).forEach(function(x){units.push(x)}); else walk(b,1); }
+    else walk(w,1);
+  });
+  if(!units.length) return;
+  units.forEach(function(u){u.setAttribute('data-mo','')});
+  document.documentElement.classList.add('mo');
+  function show(u,d){u.style.setProperty('--mo-d',d+'s');u.classList.add('mo-in')}
+  var io=new IntersectionObserver(function(es){
+    var vis=es.filter(function(e){return e.isIntersecting}).map(function(e){return e.target});
+    vis.sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
+    vis.forEach(function(u,i){show(u,Math.min(i*.07,.42));io.unobserve(u)});
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  units.forEach(function(u){io.observe(u)});
+  window.addEventListener('beforeprint',function(){units.forEach(function(u){show(u,0)})});
+})();
+</script>
+</body>
+</html>
